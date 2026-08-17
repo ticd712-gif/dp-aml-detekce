@@ -1,0 +1,127 @@
+{
+  "eda": {
+    "n_total": 6362620,
+    "n_fraud": 8213,
+    "fraud_rate_pct": 0.1291,
+    "type_counts": {
+      "CASH_OUT": 2237500,
+      "PAYMENT": 2151495,
+      "CASH_IN": 1399284,
+      "TRANSFER": 532909,
+      "DEBIT": 41432
+    },
+    "fraud_by_type": {
+      "CASH_IN": {
+        "n_fraud": 0,
+        "n_total": 1399284,
+        "pct": 0.0
+      },
+      "CASH_OUT": {
+        "n_fraud": 4116,
+        "n_total": 2237500,
+        "pct": 0.184
+      },
+      "DEBIT": {
+        "n_fraud": 0,
+        "n_total": 41432,
+        "pct": 0.0
+      },
+      "PAYMENT": {
+        "n_fraud": 0,
+        "n_total": 2151495,
+        "pct": 0.0
+      },
+      "TRANSFER": {
+        "n_fraud": 4097,
+        "n_total": 532909,
+        "pct": 0.7688
+      }
+    },
+    "amount_stats": {
+      "legit": {
+        "mean": 178197.05,
+        "median": 74684.72,
+        "std": 596236.98
+      },
+      "fraud": {
+        "mean": 1467967.25,
+        "median": 441423.44,
+        "std": 2404252.95
+      }
+    }
+  },
+  "split_info": {
+    "n_train": 4771965,
+    "n_test": 1590655,
+    "n_fraud_test": 2053,
+    "n_train_after_smote": 9531610
+  },
+  "model_results": {
+    "Logistická regrese": {
+      "precision": 0.0401,
+      "recall": 0.9922,
+      "f1": 0.077,
+      "roc_auc": 0.9967,
+      "pr_auc": 0.5646
+    },
+    "Random Forest": {
+      "precision": 0.916,
+      "recall": 0.9985,
+      "f1": 0.9555,
+      "roc_auc": 0.9998,
+      "pr_auc": 0.9989
+    },
+    "XGBoost": {
+      "precision": 0.916,
+      "recall": 0.9985,
+      "f1": 0.9555,
+      "roc_auc": 0.9997,
+      "pr_auc": 0.9987
+    }
+  },
+  "confusion_matrices": {
+    "Logistická regrese": [
+      [
+        1539781,
+        48821
+      ],
+      [
+        16,
+        2037
+      ]
+    ],
+    "Random Forest": [
+      [
+        1588414,
+        188
+      ],
+      [
+        3,
+        2050
+      ]
+    ],
+    "XGBoost": [
+      [
+        1588414,
+        188
+      ],
+      [
+        3,
+        2050
+      ]
+    ]
+  },
+  "feature_importance_top10": {
+    "origBalanceDepleted": 0.6768,
+    "errorBalanceOrig": 0.294,
+    "amount": 0.0098,
+    "type_CASH_IN": 0.0078,
+    "errorBalanceDest": 0.0035,
+    "type_CASH_OUT": 0.002,
+    "type_TRANSFER": 0.0017,
+    "amount_to_oldbalanceOrg_ratio": 0.0016,
+    "oldbalanceOrg": 0.0012,
+    "oldbalanceDest": 0.0006
+  },
+  "subsampled": false
+}
